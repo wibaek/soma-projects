@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { MarkdownRenderer } from "@/components/markdown-renderer";
+import { ProjectImage } from "@/components/project-image";
 import { type Project } from "@/lib/data";
 
 interface ProjectDetailPageProps {
@@ -7,7 +8,6 @@ interface ProjectDetailPageProps {
 }
 
 export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
-  const hasImage = Boolean(project.imageUrl);
   const projectLinks =
     project.links.length > 0
       ? project.links
@@ -54,20 +54,13 @@ export function ProjectDetailPage({ project }: ProjectDetailPageProps) {
 
           <div className="mt-10 pb-12 sm:pb-16">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-subtle sm:aspect-[21/9]">
-              {hasImage ? (
-                <img
-                  src={project.imageUrl}
-                  alt={project.title}
-                  loading="eager"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
+              <ProjectImage src={project.imageUrl} title={project.title} loading="eager">
                 <div className="flex h-full w-full items-center justify-center">
                   <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
                     이미지가 등록되지 않은 프로젝트
                   </span>
                 </div>
-              )}
+              </ProjectImage>
             </div>
           </div>
         </div>

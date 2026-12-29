@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { ProjectImage } from "@/components/project-image";
 import type { Project } from "@/lib/data";
 
 interface ProjectCardProps {
@@ -29,21 +30,13 @@ function plainPreview(markdown: string, title: string): string {
 
 export function ProjectCard({ project, preview = false }: ProjectCardProps) {
   const previewText = plainPreview(project.description, project.title);
-  const hasImage = Boolean(project.imageUrl);
 
   const content = (
     <>
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-subtle">
-        {hasImage ? (
-          <img
-            src={project.imageUrl}
-            alt={project.title}
-            className="card-image h-full w-full object-cover"
-            loading="lazy"
-          />
-        ) : (
+        <ProjectImage src={project.imageUrl} title={project.title} loading="lazy">
           <NoImage title={project.title} type={project.type} />
-        )}
+        </ProjectImage>
 
         {project.rank && (
           <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-paper px-2.5 py-1 text-[11px] font-medium text-ink-deep shadow-sm">

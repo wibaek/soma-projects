@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,7 +21,7 @@ async function fetchWithTimeout(url, options = {}) {
       headers: {
         "user-agent": userAgent,
         accept: "image/*,*/*;q=0.8",
-        ...(options.headers ?? {}),
+        ...options.headers,
       },
       signal: controller.signal,
     });
@@ -32,6 +32,14 @@ async function fetchWithTimeout(url, options = {}) {
 
 async function validate(project) {
   try {
+    if (/^\/data\/images\/[\w-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(project.imageUrl)) {
+      const file = await stat(path.join(rootDir, project.imageUrl));
+      return {
+        id: project.id,
+        imageUrl: project.imageUrl,
+        ok: file.isFile() && file.size > 0,
+      };
+    }
     let response = await fetchWithTimeout(project.imageUrl, { method: "HEAD" });
     let contentType = response.headers.get("content-type") ?? "";
 
@@ -62,7 +70,7 @@ async function validate(project) {
 }
 
 async function mapLimit(items, limit, mapper) {
-  const results = new Array(items.length);
+  const results = Array.from({ length: items.length });
   let index = 0;
 
   await Promise.all(

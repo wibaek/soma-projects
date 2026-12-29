@@ -1,4 +1,4 @@
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -24,8 +24,18 @@ await rm(path.join(outDir, "index.html"), { force: true });
 
 const assetTags = buildAssetTags(entry, manifest);
 const routes = getStaticRoutes();
+const imageDir = path.join(outDir, "data", "images");
+await mkdir(imageDir, { recursive: true });
 
 for (const route of routes) {
+  const image = route.meta.image;
+  if (image.startsWith("/data/images/")) {
+    if (!/^\/data\/images\/[\w-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(image)) {
+      throw new Error(`Invalid project image path: ${image}`);
+    }
+    await copyFile(path.join(rootDir, image), path.join(outDir, image));
+  }
+
   const html = buildHtml({
     appHtml: renderPage(route.data),
     pageData: route.data,

@@ -22,6 +22,9 @@ await assertFile(path.join("submit", "index.html"));
 
 for (const project of projects) {
   await assertFile(path.join("projects", project.id, "index.html"));
+  if (project.imageUrl?.startsWith("/data/images/")) {
+    await assertFile(project.imageUrl.slice(1));
+  }
 }
 
 const homeHtml = await readOutput("index.html");

@@ -40,10 +40,13 @@ app repo에는 갱신된 submodule commit 포인터만 반영합니다.
 
 - `link`: 프로젝트 외부 링크
 - `links`: 프로젝트 외부 링크가 여러 개일 때 사용하는 URL 배열
-- `imageUrl`: 대표 이미지 URL
+- `imageUrl`: 외부 이미지 URL 또는 `/data/images/<프로젝트 ID>.png` 형태의 로컬 경로
 - `type`: 프로젝트 유형. `App`, `Web`, `기타` 중 하나를 사용하며 비어 있으면 `기타`로 처리
 - `rank`: 우수 프로젝트 여부
 - `createdAt`: 생성 시각
+
+로컬 대표 이미지는 데이터 저장소의 `images/`에 두고 출처는 `image-sources.json`에 기록합니다.
+빌드 시 프로젝트가 참조하는 PNG, JPEG, WebP, GIF, AVIF 파일만 `out/data/images/`에 복사합니다.
 
 ## 개발
 
